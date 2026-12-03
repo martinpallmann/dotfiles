@@ -1,0 +1,285 @@
+{
+  "$schema": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/packages/coding-agent/src/config/mcp-schema.json",
+  "mcpServers": {
+    "serena": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "-n",
+        "--from",
+        "git+https://github.com/oraios/serena",
+        "serena",
+        "start-mcp-server",
+        "--project-from-cwd",
+        "--open-web-dashboard",
+        "false",
+        "--context",
+        "claude-code"
+      ],
+      "env": {},
+      "enabled": true
+    },
+    "mermaid": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "gcf-proxy",
+        "npx",
+        "-y",
+        "mcp-mermaid"
+      ]
+    },
+    "excalidraw": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "gcf-proxy",
+        "zllm",
+        "--mcp-proxy",
+        "https://excalidraw.zalando.net/api/mcp"
+      ]
+    },
+    "spp": {
+      "enabled": false,
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "gcf-proxy",
+        "zllm",
+        "--mcp-proxy",
+        "https://spp-mcp.smart-product-platform.zalan.do/mcp"
+      ]
+    },
+    "dash0": {
+      "enabled": false,
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "gcf-proxy",
+        "npx",
+        "-y",
+        "mcp-remote@latest",
+        "https://api.eu-central-1.aws.dash0.com/mcp",
+        "--host",
+        "localhost",
+        "--auth-timeout",
+        "120"
+      ]
+    },
+    "zmon": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "gcf-proxy",
+        "uvx",
+        "--from",
+        "git+https://github.com/zalando-engineering-community/zmon-mcp",
+        "zmon_mcp",
+        "--stdio"
+      ],
+      "enabled": true
+    },
+    "superset": {
+      "enabled": false,
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "gcf-proxy",
+        "uvx",
+        "--from",
+        "git+https://github.com/zalando-engineering-community/superset-mcp",
+        "superset",
+        "--stdio"
+      ]
+    },
+    "google": {
+      "enabled": true,
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "gcf-proxy",
+        "npx",
+        "-y",
+        "mcp-remote@latest",
+        "https://google-workspace-mcp.wa.zalan.do/mcp",
+        "--host",
+        "127.0.0.1",
+        "--auth-timeout",
+        "120"
+      ]
+    },
+    "ziri-sunrise": {
+      "enabled": false,
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "gcf-proxy",
+        "zllm",
+        "--mcp-proxy",
+        "https://ziri-mcp.data-intelligence.zalan.do/mcp"
+      ]
+    },
+    "sunrise-mcp": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "gcf-proxy",
+        "zllm",
+        "--mcp-proxy",
+        "https://sunrise-mcp.stups.zalan.do/mcp"
+      ]
+    },
+    "scalyr": {
+      "enabled": false,
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "gcf-proxy",
+        "uvx",
+        "--from",
+        "git+ssh://git@github.com/zalando-engineering-community/scalyr-mcp",
+        "scalyr_mcp",
+        "--stdio"
+      ]
+    },
+    "pop": {
+      "enabled": false,
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "gcf-proxy",
+        "zllm",
+        "--mcp-proxy",
+        "https://bob.product-availability.zalan.do/mcp"
+      ]
+    },
+    "github": {
+      "enabled": false,
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "gcf-proxy",
+        "npx",
+        "-y",
+        "mcp-remote@latest",
+        "https://api.githubcopilot.com/mcp/",
+        "--header",
+        "Authorization: Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}"
+      ]
+    },
+    "curated-offers-mcp": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "gcf-proxy",
+        "uvx",
+        "-n",
+        "--from",
+        "/Users/dalopes/workspace/curated-offers-mcp",
+        "curated-offers",
+        "--stdio"
+      ],
+      "enabled": false
+    },
+    "grafana-mcp": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "gcf-proxy",
+        "zsh",
+        "-c",
+        "GRAFANA_SERVICE_ACCOUNT_TOKEN=$(ztoken) uvx -n mcp-grafana"
+      ],
+      "env": {
+        "GRAFANA_URL": "https://grafana.zalando.net"
+      },
+      "enabled": false
+    },
+    "databricks-genie-mcp": {
+      "enabled": false,
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "gcf-proxy",
+        "npx",
+        "-y",
+        "mcp-remote@latest",
+        "https://zalando-e2.cloud.databricks.com/api/2.0/mcp/genie",
+        "8080",
+        "--static-oauth-client-info",
+        "{\"client_id\":\"17f2c5ac-6627-4eac-bb09-d6c2933952fb\"}"
+      ]
+    },
+    "databricks-sql-mcp": {
+      "enabled": false,
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "gcf-proxy",
+        "npx",
+        "-y",
+        "mcp-remote@latest",
+        "https://zalando-e2.cloud.databricks.com/api/2.0/mcp/sql",
+        "8080",
+        "--static-oauth-client-info",
+        "{\"client_id\":\"17f2c5ac-6627-4eac-bb09-d6c2933952fb\"}"
+      ]
+    },
+    "drawio": {
+      "command": "uvx",
+      "args": [
+        "gcf-proxy",
+        "npx",
+        "-y",
+        "@drawio/mcp"
+      ],
+      "enabled": false
+    },
+    "bladebro": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "gcf-proxy",
+        "npx",
+        "bladebro",
+        "mcp"
+      ]
+    },
+    "nakadi": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "gcf-proxy",
+        "uvx",
+        "-n",
+        "--from",
+        "git@github.com:zalando-engineering-community/nakadictl.git",
+        "nakadi_mcp",
+        "--stdio"
+      ],
+      "enabled": true
+    },
+    "codeburn": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "gcf-proxy",
+        "npx",
+        "-y",
+        "codeburn@latest",
+        "mcp"
+      ]
+    },
+    "linear": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "gcf-proxy",
+        "npx",
+        "-y",
+        "mcp-remote@latest",
+        "https://mcp.linear.app/mcp"
+      ]
+    }
+  }
+}

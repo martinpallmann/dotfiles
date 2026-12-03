@@ -1,7 +1,7 @@
 [user]
     name = Martin Pallmann
     email = 132760+martinpallmann@users.noreply.github.com
-	signingkey = /Users/martin/.ssh/id_ed25519.pub
+	  signingkey = ~/.ssh/id_ed25519.pub
 
 [color]
     ui = auto
@@ -38,14 +38,21 @@
 
 [gpg]
 	format = ssh
+
 [commit]
 	gpgsign = true
+
 [tag]
 	gpgSign = true
+
 [gpg "ssh"]
-	allowedSignersFile = /Users/martin/.config/git/allowed_signers
+	allowedSignersFile = ~/.config/git/allowed_signers
+
 [filter "lfs"]
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
 	clean = git-lfs clean -- %f
+
+[includeIf "gitdir:~/POP/"]
+	path = ~/.config/git/config.work

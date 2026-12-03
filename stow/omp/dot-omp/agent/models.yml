@@ -1,0 +1,11 @@
+providers:
+  zllm:
+    api: openai-responses
+    apiKey: '!ztoken token -n zllm'
+    authHeader: true
+    baseUrl: https://zllm.data.zalan.do/v1/
+    discovery:
+        type: openai-models-list
+    modelOverrides:
+        bedrock/anthropic.claude-sonnet-5-5:
+            api: openai-completions
