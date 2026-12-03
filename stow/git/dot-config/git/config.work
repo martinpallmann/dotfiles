@@ -1,3 +1,4 @@
 [user]
     email = martin.pallmann@zalando.de
+    signingkey = ~/.ssh/id_ed25519_work.pub
 
