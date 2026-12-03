@@ -4,9 +4,8 @@ set quiet := true
 @default:
   @just --list
 
-brew:
+brew profile="":
   #! /usr/bin/env bash
-
   if ! command -v brew >/dev/null 2>&1; then
     echo "Installing Homebrew"
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -14,6 +13,10 @@ brew:
     brew update
   fi
   brew bundle --file ./Brewfile
+  if [[ -n "{{profile}}" && -f "./Brewfile.{{profile}}" ]]; then
+    echo "Installing {{profile}} packages..."
+    brew bundle --file "./Brewfile.{{profile}}"
+  fi
 
 link *pkgs:
   #! /usr/bin/env bash

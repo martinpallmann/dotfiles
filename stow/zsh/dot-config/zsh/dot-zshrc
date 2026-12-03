@@ -31,8 +31,11 @@ znap source romkatv/powerlevel10k
 [[ -f "$ZDOTDIR/p10k.zsh" ]] && source "$ZDOTDIR/p10k.zsh"
 
 # Faster tool hooks via Znap caching
-command -v rbenv >/dev/null 2>&1  && znap eval rbenv  'rbenv init - zsh'
+command -v rbenv  >/dev/null 2>&1 && znap eval rbenv  'rbenv init - zsh'
 command -v direnv >/dev/null 2>&1 && znap eval direnv 'direnv hook zsh'
+command -v mise   >/dev/null 2>&1 && znap eval mise   'mise activate zsh'
+command -v zoxide >/dev/null 2>&1 && znap eval zoxide 'zoxide init --cmd cd zsh'
+command -v fzf    >/dev/null 2>&1 && znap eval fzf    'fzf --zsh'
 
 # Nix (guarded)
 [[ -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]] && \
@@ -54,31 +57,36 @@ export BUNDLE_USER_CONFIG="$XDG_CONFIG_HOME/bundle/config"
 export BUNDLE_USER_CACHE="$XDG_CACHE_HOME/bundle"
 export BUNDLE_USER_HOME="$XDG_DATA_HOME/bundle"
 
-typeset -gxU path PATH fpath
+export MCP_TIMEOUT=150000
 
-eval "$(zoxide init --cmd cd zsh)"
-eval "$(atuin init zsh)"
+if command -v gh >/dev/null 2>&1 && [[ -z "$GITHUB_PERSONAL_ACCESS_TOKEN" ]]; then
+  export GITHUB_PERSONAL_ACCESS_TOKEN="$(gh auth token 2>/dev/null)"
+fi
+
+typeset -gxU path PATH fpath
 
 export VISUAL=nvim
 export EDITOR=nvim
 
 # Key bindings
-bindkey -v 
+bindkey -v
 export KEYTIMEOUT=1
 bindkey -M viins 'jj' vi-cmd-mode
 bindkey -M viins 'jk' vi-cmd-mode
 
 # Make Home/End/Ctrl-A/Ctrl-E behave nicely
-bindkey -M viins '^A'  beginning-of-line
-bindkey -M viins '^E'  end-of-line
-bindkey -M vicmd '^A'  beginning-of-line
-bindkey -M vicmd '^E'  end-of-line
+bindkey -M viins '^A' beginning-of-line
+bindkey -M viins '^E' end-of-line
+bindkey -M vicmd '^A' beginning-of-line
+bindkey -M vicmd '^E' end-of-line
 
 # Aliases
-alias ls='lsd --group-dirs=first --color=auto --icon=auto'
-alias ll='lsd -l --group-dirs=first --color=auto --icon=auto'
-alias la='lsd -la --group-dirs=first --color=auto --icon=auto'
-alias lt='lsd --tree --depth=2 --group-dirs=first --color=auto --icon=auto'
+if command -v lsd >/dev/null 2>&1; then
+  alias ls='lsd --group-dirs=first --color=auto --icon=auto'
+  alias ll='lsd -l --group-dirs=first --color=auto --icon=auto'
+  alias la='lsd -la --group-dirs=first --color=auto --icon=auto'
+  alias lt='lsd --tree --depth=2 --group-dirs=first --color=auto --icon=auto'
+fi
 alias meld='/Applications/Meld.app/Contents/MacOS/Meld'
 alias vim=nvim
 alias vi=nvim

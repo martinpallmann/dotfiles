@@ -54,5 +54,8 @@
 	required = true
 	clean = git-lfs clean -- %f
 
+[include]
+	path = ~/.config/git/config.local
+
 [includeIf "gitdir:~/POP/"]
 	path = ~/.config/git/config.work
