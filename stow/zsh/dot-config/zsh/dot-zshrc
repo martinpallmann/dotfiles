@@ -59,6 +59,10 @@ export BUNDLE_USER_HOME="$XDG_DATA_HOME/bundle"
 
 export MCP_TIMEOUT=150000
 
+export GOPATH="${XDG_DATA_HOME:-$HOME/.local/share}/go"
+export PATH="$GOPATH/bin:$PATH"
+
+
 if command -v gh >/dev/null 2>&1 && [[ -z "$GITHUB_PERSONAL_ACCESS_TOKEN" ]]; then
   export GITHUB_PERSONAL_ACCESS_TOKEN="$(gh auth token 2>/dev/null)"
 fi
@@ -82,10 +86,10 @@ bindkey -M vicmd '^E' end-of-line
 
 # Aliases
 if command -v lsd >/dev/null 2>&1; then
-  alias ls='lsd --group-dirs=first --color=auto --icon=auto'
-  alias ll='lsd -l --group-dirs=first --color=auto --icon=auto'
+  alias ls='lsd --group-dirs=first --color=auto --icon=auto -I "{Applications,Desktop,Documents,Downloads,Library,Movies,Music,Pictures,Public}"'
+  alias ll='lsd -l --group-dirs=first --color=auto --icon=auto -I "{Applications,Desktop,Documents,Downloads,Library,Movies,Music,Pictures,Public}"'
   alias la='lsd -la --group-dirs=first --color=auto --icon=auto'
-  alias lt='lsd --tree --depth=2 --group-dirs=first --color=auto --icon=auto'
+  alias lt='lsd --tree --depth=2 --group-dirs=first --color=auto --icon=auto -I "{Applications,Desktop,Documents,Downloads,Library,Movies,Music,Pictures,Public}"'
 fi
 alias meld='/Applications/Meld.app/Contents/MacOS/Meld'
 alias vim=nvim

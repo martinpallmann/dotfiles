@@ -57,5 +57,5 @@
 [include]
 	path = ~/.config/git/config.local
 
-[includeIf "gitdir:~/POP/"]
+[includeIf "gitdir:~/pop/"]
 	path = ~/.config/git/config.work
