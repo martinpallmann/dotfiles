@@ -13,6 +13,11 @@ brew "gnupg"
 brew "coreutils"
 brew "atuin"
 brew "chafa"
+brew "bat"
+brew "zoxide"
+brew "nvim"
+brew "just"
+brew "lsd"
 
 # Runtimes/managers (optional)
 brew "mise"    # or "asdf"

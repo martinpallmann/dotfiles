@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+COMMIT_MSG_FILE="$1"
+COMMIT_SOURCE="$2"
+
+# Only run for normal commits (skip merges, squashes, amends, or -m flags)
+if [ -n "$COMMIT_SOURCE" ]; then
+  exit 0
+fi
+
+DIFF=$(git diff --cached)
+[ -z "$DIFF" ] && exit 0
+
+DRAFT=$(printf "%s" "$DIFF" | claude -p --model haiku \
+  "Write a concise Conventional Commit message for this staged diff. Output ONLY the raw commit message (subject <= 72 chars, optional concise bullet body). No markdown fences." 2>/dev/null)
+
+if [ -n "$DRAFT" ]; then
+  EXISTING=$(cat "$COMMIT_MSG_FILE")
+  printf "%s\n\n%s" "$DRAFT" "$EXISTING" > "$COMMIT_MSG_FILE"
+fi

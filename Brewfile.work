@@ -1,8 +1,8 @@
-tap "base-infrastructure/taps"
-tap "can1357/tap"
-tap "oven-sh/bun"
+tap "zalando-build/taps", "git@github-work:zalando-build/homebrew-taps.git", trusted: true
+tap "can1357/tap", trusted: true
+tap "oven-sh/bun", trusted: true
 
-brew "base-infrastructure/taps/zalando-aws-cli"
+brew "zalando-build/taps/zalando-aws-cli"
 brew "can1357/tap/omp"
 brew "oven-sh/bun/bun"
 
@@ -13,7 +13,7 @@ brew "kubernetes-cli"
 brew "colima"
 brew "docker"
 brew "docker-compose"
-brew "base-infrastructure/taps/nakadictl"
+brew "zalando-build/taps/nakadictl"
 
 brew "kotlin-language-server"
 brew "jdtls"
@@ -22,5 +22,6 @@ brew "rust-analyzer"
 brew "pyright"
 brew "typescript-language-server"
 brew "metals"
-brew "jdtls"
+
+cask "claude-code"
 

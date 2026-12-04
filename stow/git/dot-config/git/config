@@ -10,6 +10,7 @@
     editor = nvim
     autocrlf = input
     excludesfile = ~/.config/git/ignore
+	hooksPath = ~/.config/git/hooks
 
 [init]
     defaultBranch = main

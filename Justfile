@@ -4,6 +4,9 @@ set quiet := true
 @default:
   @just --list
 
+cleanup:
+  brew bundle cleanup --file=<(cat Brewfile Brewfile.work)
+
 brew profile="":
   #! /usr/bin/env bash
   if ! command -v brew >/dev/null 2>&1; then
