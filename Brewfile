@@ -18,6 +18,7 @@ brew "zoxide"
 brew "nvim"
 brew "just"
 brew "lsd"
+brew "libpq", link: true  # provides psql (keg-only, so force-link)
 
 # Runtimes/managers (optional)
 brew "mise"    # or "asdf"

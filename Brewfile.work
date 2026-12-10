@@ -6,6 +6,7 @@ brew "zalando-build/taps/zalando-aws-cli"
 brew "can1357/tap/omp"
 brew "oven-sh/bun/bun"
 
+brew "coursier"
 brew "go"
 brew "awscli"
 brew "okta-awscli"
