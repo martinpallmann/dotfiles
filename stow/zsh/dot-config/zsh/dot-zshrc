@@ -94,4 +94,28 @@ fi
 alias meld='/Applications/Meld.app/Contents/MacOS/Meld'
 alias vim=nvim
 alias vi=nvim
+alias prs='gh search prs --author "@me" --state open --archived=false'
 
+
+# sbt: authenticate the launcher against Zalando Nexus via ztoken
+# (https://nexus.docs.zalando.net/setupTools/sbt/)
+sbt() {
+  local token
+  token="$(ztoken token -n sbt)" || return $?  # fetch the Nexus token, bail out on failure
+
+  # reject an empty token, or one containing whitespace (a malformed response)
+  case "$token" in
+    ""|*[[:space:]]*)
+      printf '%s\n' 'ztoken returned an empty or malformed Nexus token.' >&2
+      return 1
+      ;;
+  esac
+
+  # pass the token to the launcher via env var, then run the real sbt
+  COURSIER_CREDENTIALS="maven.zalando.net ztoken:$token" \
+    command sbt "$@"
+}
+
+#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"

@@ -19,13 +19,16 @@ brew "nvim"
 brew "just"
 brew "lsd"
 brew "libpq", link: true  # provides psql (keg-only, so force-link)
+brew "glow"
+brew "gum"
+brew "bashly"
 
 # Runtimes/managers (optional)
 brew "mise"    # or "asdf"
 
 # GUI apps (examples)
 cask "kitty"
-# cask "obsidian"
+cask "obsidian"
 
 # App Store (optional, needs `brew install mas` first)
 # brew "mas"
